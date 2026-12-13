@@ -1,0 +1,30 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Original uncompressed model
+Models/product_similarity_matrix.pkl
+
+# Large intermediate CSV files
+Tables/product_similarity_matrix.csv
+Tables/customer_product_interaction_matrix.csv
+Tables/prepared_recommendation_data.csv
+
+# Original raw dataset (not required by dashboard)
+Dataset/online_retail.csv
+
+# OS files
+.DS_Store
+Thumbs.db

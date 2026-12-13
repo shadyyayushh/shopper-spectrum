@@ -1,0 +1,5 @@
+,Cluster,Customer_Segment,Customer_Count,Recency_Median,Frequency_Median,Monetary_Median,Customer_Percentage
+0,0,High-Value Customers,713,8.0,10.0,3722.82,16.43614568925772
+1,1,At-Risk Customers,1622,174.5,1.0,296.09000000000003,37.390502535730754
+2,2,Occasional Customers,837,17.0,2.0,480.31,19.294605809128633
+3,3,Regular Customers,1166,57.0,4.0,1345.1999999999998,26.878745965882896

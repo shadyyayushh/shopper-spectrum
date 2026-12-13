@@ -1,0 +1,5 @@
+Customer_Segment,Customer_Count,Percentage,Median_Recency,Median_Frequency,Median_Monetary,Business_Strategy
+High-Value Customers,713,16.44,8.0,10,3722.82,Loyalty rewards and exclusive offers
+At-Risk Customers,1622,37.39,174.5,1,296.09,Win-back campaigns and personalized discounts
+Occasional Customers,837,19.29,17.0,2,480.31,Cross-selling and product recommendations
+Regular Customers,1166,26.88,57.0,4,1345.2,Retention campaigns and loyalty programs
