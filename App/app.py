@@ -52,6 +52,16 @@ CATALOG_PATH = os.path.join(
     BASE_DIR, "Models", "product_catalog.pkl"
 )
 
+# Customer segmentation model paths
+
+KMEANS_PATH = os.path.join(
+    BASE_DIR, "Models", "kmeans_customer_segmentation.pkl"
+)
+
+SCALER_PATH = os.path.join(
+    BASE_DIR, "Models", "rfm_standard_scaler.pkl"
+)
+
 RFM_VISUALS_PATH = os.path.join(
     BASE_DIR, "Visualizations", "RFM"
 )
@@ -257,11 +267,19 @@ def load_recommendation_models():
 
     return similarity, catalog
 
+@st.cache_resource
+def load_segmentation_models():
+
+    kmeans = joblib.load(KMEANS_PATH)
+    scaler = joblib.load(SCALER_PATH)
+
+    return kmeans, scaler
+
 
 df = load_dataset()
 assignments = load_csv(ASSIGNMENTS_PATH)
 segment_summary = load_csv(SUMMARY_PATH)
-
+kmeans, scaler = load_segmentation_models()
 
 # ============================================================
 # 5. CHECK REQUIRED FILES
@@ -720,6 +738,147 @@ elif page == "👥 Customer Segmentation":
                 use_container_width=True,
                 hide_index=True
             )
+
+
+            # ========================================================
+            # CUSTOMER SEGMENT PREDICTION
+            # ========================================================
+
+            st.divider()
+
+            display_section_title(
+                "Predict Customer Segment",
+                "Enter RFM values to identify the customer's behaviour segment."
+            )
+
+            st.markdown("### Enter Customer RFM Details")
+
+            col1, col2, col3 = st.columns(3)
+
+            with col1:
+                recency = st.number_input(
+                    "Recency (Days)",
+                    min_value=0,
+                    value=30,
+                    step=1,
+                    help="Number of days since the customer's last purchase."
+                )
+
+            with col2:
+                frequency = st.number_input(
+                    "Frequency (Transactions)",
+                    min_value=1,
+                    value=5,
+                    step=1,
+                    help="Total number of unique invoices purchased by the customer."
+                )
+
+            with col3:
+                monetary = st.number_input(
+                    "Monetary (£)",
+                    min_value=0.0,
+                    value=1000.0,
+                    step=100.0,
+                    help="Total amount spent by the customer."
+                )
+
+            if st.button("🔍 Predict Cluster", use_container_width=True):
+                try:
+                    # Check whether model files exist
+                    if (
+                        not os.path.exists(KMEANS_PATH)
+                        or not os.path.exists(SCALER_PATH)
+                    ):
+                        st.error(
+                            "KMeans model or StandardScaler file is missing."
+                        )
+                    else:
+                        # Load saved models
+                        kmeans, scaler = load_segmentation_models()
+
+                        # Prepare RFM input
+                        rfm_input = pd.DataFrame(
+                            [[recency, frequency, monetary]],
+                            columns=[
+                                "Recency",
+                                "Frequency",
+                                "Monetary"
+                            ]
+                        )
+
+                        # Apply log transformation
+                        rfm_log = np.log1p(rfm_input)
+
+                        # Apply saved StandardScaler
+                        rfm_scaled = scaler.transform(rfm_log)
+
+                        # Predict customer cluster
+                        predicted_cluster = int(
+                            kmeans.predict(rfm_scaled)[0]
+                        )
+
+                        # Map cluster to customer segment
+                        predicted_segment = SEGMENT_NAMES.get(
+                            predicted_cluster,
+                            "Unknown Segment"
+                        )
+
+                        st.success(
+                            "Customer segment predicted successfully!"
+                        )
+
+                        col1, col2 = st.columns(2)
+
+                        with col1:
+                            st.metric(
+                                "Predicted Cluster",
+                                predicted_cluster
+                            )
+
+                        with col2:
+                            st.metric(
+                                "Customer Segment",
+                                predicted_segment
+                            )
+
+                        # Business interpretation
+                        segment_descriptions = {
+                            0: (
+                                "This customer belongs to the High-Value group. "
+                                "Focus on loyalty rewards, exclusive offers "
+                                "and customer retention."
+                            ),
+                            1: (
+                                "This customer belongs to the At-Risk group. "
+                                "Consider re-engagement campaigns, reminders "
+                                "and targeted discounts."
+                            ),
+                            2: (
+                                "This customer belongs to the Occasional group. "
+                                "Encourage repeat purchases through bundles "
+                                "and personalized recommendations."
+                            ),
+                            3: (
+                                "This customer belongs to the Regular group. "
+                                "Strengthen loyalty through membership benefits "
+                                "and personalized offers."
+                            )
+                        }
+
+                        st.markdown("### Business Interpretation")
+
+                        st.info(
+                            segment_descriptions.get(
+                                predicted_cluster,
+                                "No interpretation available."
+                            )
+                        )
+
+                except Exception as error:
+                    st.error(
+                        f"Unable to predict customer segment: {error}"
+                    )
+
 
 
 # ============================================================
