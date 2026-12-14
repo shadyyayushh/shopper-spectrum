@@ -171,18 +171,58 @@ h1, h2, h3, h4, h5, h6 {
     color: #172033 !important;
 }
 
+
 /* Select boxes and number inputs */
 [data-testid="stSelectbox"] label,
 [data-testid="stNumberInput"] label,
 [data-testid="stSlider"] label {
     color: #172033 !important;
+    font-weight: 700 !important;
 }
 
-/* Input fields */
-[data-testid="stSelectbox"] div,
-[data-testid="stNumberInput"] input {
+/* RFM number input fields */
+div[data-testid="stNumberInput"] input {
+    background-color: #ffffff !important;
     color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+    font-weight: 700 !important;
+    border: 2px solid #64748b !important;
+    border-radius: 8px !important;
 }
+
+/* Number input background and border */
+div[data-testid="stNumberInput"] div[data-baseweb="input"] {
+    background-color: #ffffff !important;
+    border: 1px solid #64748b !important;
+    border-radius: 8px !important;
+}
+
+/* Input focus */
+div[data-testid="stNumberInput"] input:focus {
+    border-color: #2563eb !important;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2) !important;
+}
+
+
+/* Prediction status and Business Interpretation */
+div[data-testid="stAlert"] {
+    background-color: #eaf2ff !important;
+    border: 1px solid #93b4e8 !important;
+    border-radius: 10px !important;
+}
+
+/* Alert message text */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span {
+    color: #172033 !important;
+    font-weight: 600 !important;
+}
+
+/* Alert icons */
+div[data-testid="stAlert"] svg {
+    color: #1d4ed8 !important;
+}
+
 
 /* Buttons */
 .stButton > button {
@@ -215,6 +255,42 @@ h1, h2, h3, h4, h5, h6 {
 /* Horizontal divider */
 hr {
     border-color: #cbd5e1 !important;
+}
+
+/* =====================================================
+   FIX: PREDICTION SUCCESS AND BUSINESS INTERPRETATION
+   ===================================================== */
+
+/* Force all Streamlit alert containers to use a light background */
+div[data-testid="stAlert"] {
+    background: #eaf2ff !important;
+    background-color: #eaf2ff !important;
+    border: 1px solid #93b4e8 !important;
+    border-radius: 10px !important;
+}
+
+/* Override nested alert backgrounds */
+div[data-testid="stAlert"] > div,
+div[data-testid="stAlert"] [data-testid="stAlertContent"] {
+    background: #eaf2ff !important;
+    background-color: #eaf2ff !important;
+}
+
+/* Make all alert text readable */
+div[data-testid="stAlert"] p,
+div[data-testid="stAlert"] span,
+div[data-testid="stAlert"] label,
+div[data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+div[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p {
+    color: #172033 !important;
+    -webkit-text-fill-color: #172033 !important;
+    font-weight: 600 !important;
+}
+
+/* Make alert icons visible */
+div[data-testid="stAlert"] svg {
+    color: #1d4ed8 !important;
+    fill: #1d4ed8 !important;
 }
 
 </style>
