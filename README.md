@@ -123,6 +123,9 @@ The deployed dashboard contains five sections:
 ### Customer Segmentation Distribution
 ![Customer Segmentation Distribution](screenshots/Customer_Segment_Distribution.png)
 
+### Customer Segment Prediction
+![Customer Segment Prediction](screenshots/Customer_Segment_Prediction.png)
+
 ### RFM Segment Profiles
 ![RFM Segment Profiles](screenshots/RFM_Segment_Profiles.png)
 
@@ -166,6 +169,7 @@ Shopper_Spectrum/
 ├── screenshots/
 │   ├── Project_Overview.png
 │   ├── Customer_Segment_Distribution.png
+│   ├── Customer_Segment_Prediction.png
 │   ├── RFM_Segment_Profiles.png
 │   ├── Business_Interpretation.png
 │   └── Product_Recommendations.png
