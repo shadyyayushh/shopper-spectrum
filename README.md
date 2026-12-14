@@ -156,6 +156,7 @@ Shopper_Spectrum/
 │   └── online_retail_cleaned.csv
 │
 ├── Documentation/
+│   └── Shopper_Spectrum_Final_Report_Ayush_Kushwaha.pdf
 │
 ├── Models/
 │   ├── kmeans_customer_segmentation.pkl
@@ -252,3 +253,11 @@ GitHub: [@shadyyayushh](https://github.com/shadyyayushh)
 
 - **Live Dashboard:** https://shopper-spectrum-yayush.streamlit.app/
 - **GitHub Repository:** https://github.com/shadyyayushh/shopper-spectrum
+
+
+## 📄 Project Report
+
+The complete project documentation is available here:
+
+[Download Shopper Spectrum Final Report](Documentation/Shopper_Spectrum_Final_Report_Ayush_Kushwaha.pdf)
+
